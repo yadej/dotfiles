@@ -23,7 +23,8 @@ return {
 
 		vim.api.nvim_create_autocmd("FileType", {
 			callback = function()
-				vim.treesitter.start()
+				-- pcall: skip filetypes without an installed parser (e.g. zig)
+				pcall(vim.treesitter.start)
 			end,
 		})
 
@@ -31,11 +32,10 @@ return {
 		vim.api.nvim_create_autocmd("FileType", {
 			callback = function()
 				local lang = vim.treesitter.language.get_lang(vim.bo.filetype)
-				if lang then
+				if lang and pcall(vim.treesitter.language.add, lang) then
 					vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 				end
 			end,
 		})
 	end,
 }
-

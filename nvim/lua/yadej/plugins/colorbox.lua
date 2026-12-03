@@ -11,7 +11,6 @@ return {
         require("colorbox").setup({
           policy = "single",
           timing = "startup",
-          filter = false,
         })
     end,
 }
